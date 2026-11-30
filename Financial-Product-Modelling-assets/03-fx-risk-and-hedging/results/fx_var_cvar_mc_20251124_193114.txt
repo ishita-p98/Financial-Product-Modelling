@@ -1,0 +1,6 @@
+--- Delta Airlines Monte Carlo FX Risk Summary (2025 Projection) ---
+Confidence Level: 95%
+Total Projected Net FX Exposure: $850.00 Mn
+-------------------------------------------------------------------
+95% Value-at-Risk (VaR): $6.66 Mn
+95% Conditional VaR (CVaR): $8.45 Mn

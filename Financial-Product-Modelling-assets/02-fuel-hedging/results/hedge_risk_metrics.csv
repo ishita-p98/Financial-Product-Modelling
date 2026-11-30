@@ -1,0 +1,13 @@
+Metric,Value ($M or $/gal)
+Unhedged VaR 95%,-17345.66030622229
+Hedged VaR 95%,-9936.884153111152
+VaR Improvement,7408.776153111137
+Unhedged CVaR 95%,-30494.507998708035
+Hedged CVaR 95%,-16511.30799935402
+CVaR Improvement,13983.199999354016
+Unhedged Volatility,12865.850963791352
+Hedged Volatility,8885.319313694645
+Volatility Reduction,3980.5316500967074
+Hedge Effectiveness %,52.3054179996714
+Break-Even Unhedged,3.23291015625
+Break-Even Hedged,3.22607421875

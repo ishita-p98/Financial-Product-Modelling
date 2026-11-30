@@ -1,0 +1,6 @@
+Scenario,Total_Input_Cost_M,Operating_Income_M,Operating_Margin_Pct
+Optimistic (-10%),117.90000000000002,6008.1,9.746605453985044
+Base (2024),131.0,5995.0,9.725354054799409
+Inflationary (+12%),146.72000000000003,5979.28,9.699852375776649
+Labor Shock (salaries +20%),133.2,5992.8,9.721785117531594
+Severe Supply Shock,137.4,5988.6,9.714971691838489
