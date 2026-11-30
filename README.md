@@ -32,7 +32,7 @@ The underlying archive includes the final Group 12 presentation, case brief, 202
 
 ## Acknowledgements
 
-This project was developed collaboratively as part of the *Financial Product Modelling* course. Thanks to all Group 12 collaborators for their contributions. Individual authorship of particular models is not inferred from folder names.
+This project was developed collaboratively as part of the *Financial Product Modelling* course. Thanks to all group project collaborators for their contributions. 
 
 ## Disclaimer
 
