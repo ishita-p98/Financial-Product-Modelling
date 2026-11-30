@@ -28,7 +28,7 @@ These are **coursework model outputs**, not Delta's internal risk measures or cu
 
 The underlying archive includes the final Group 12 presentation, case brief, 2024 Delta 10-K, financial-statement exports, modelling notebooks, Python scripts, CSV outputs and charts. The public repository is being curated to exclude redundant drafts, broker research and restricted third-party source files.
 
-**Publication status:** the curated group code, result tables, interest-rate notebook and original figures are published in the relevant case-study folders. The full model suite has not been independently rerun and reconciled; published charts remain identified as original group outputs.
+**Publication status:** the curated group code, result tables, interest-rate notebook and original figures are published in the relevant case-study folders. The published fuel-price and FX Python models **have been rerun successfully** in GitHub Actions; the collar, separate FX forward hedge, interest-rate notebook and non-fuel cost simulation remain saved group outputs rather than independently executed models. See [model validation and calibration caveats](VALIDATION.md).
 
 ## Acknowledgements
 

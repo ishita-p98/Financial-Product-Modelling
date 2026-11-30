@@ -4,7 +4,7 @@
 
 ## Exposure and risk model
 
-The group's FX work models **$850m** of USD-equivalent net exposure, comprising **EUR $400m, GBP $250m and JPY $200m**. The source uses historical observations, annualised currency volatilities, correlations and 10,000 simulated correlated FX paths.
+The group's FX work models **$850m** of USD-equivalent net exposure, comprising **EUR $500m, GBP $250m and JPY $100m in the executable FX script** (some descriptive materials instead report EUR $400m / GBP $250m / JPY $200m). The executable source generates synthetic historical FX observations, calculates currency volatilities and correlations, and simulates 10,000 FX paths. **The simulation does not actually impose the estimated cross-currency correlation matrix on the projected paths**; it simulates each currency independently. Its volatility time scaling also requires correction before treating the output as a calibrated annual VaR.
 
 The initial standalone FX findings report **95% VaR of $6.66m** and CVaR **$8.45m**. A separate forward-hedging analysis reports much larger **unhedged VaR of $80.1m**. These cannot be interpreted as the same baseline without reconciling exposure translation, volatility and P&L definitions.
 

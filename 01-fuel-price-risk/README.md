@@ -18,7 +18,7 @@ The group used 2024 annual fuel consumption of **4,114 million gallons** and fue
 
 ## Risk methodology
 
-The archived model uses historical jet-fuel prices for 2022–2024, scenario analysis and a one-year Monte Carlo price simulation. Its stated 95th percentile price is **$5.13/gallon** and the mean of the upper 5% is **$6.53/gallon**. These are **fuel-price quantiles**, not dollar-loss VaR.
+The published model uses historical jet-fuel prices for 2022–2024, scenario analysis and a one-year Monte Carlo price simulation. The script was rerun successfully, but its GBM volatility input uses the standard deviation of price levels rather than annualised log-return volatility; this is a calibration limitation. Its stated 95th percentile price is **$5.13/gallon** and the mean of the upper 5% is **$6.53/gallon**. These are **fuel-price quantiles**, not dollar-loss VaR.
 
 | Group scenario | Fuel price | Modelled operating income |
 | --- | ---: | ---: |

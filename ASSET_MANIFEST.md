@@ -14,8 +14,8 @@ The package includes the original group figures, CSV result tables, two selected
 
 ## Verification boundary
 
-- The included Python scripts were checked for syntax.
-- The underlying full model suite has **not** been rerun and independently reconciled against the presentation.
+- The two included Python scripts passed syntax checks and were executed successfully in GitHub Actions. See [VALIDATION.md](VALIDATION.md) for the numerical checks and calibration limitations.
+- The fuel and FX scripts have been rerun; the collar, separate FX hedge, interest-rate and non-fuel models have **not** been independently rerun and reconciled against the presentation.
 - Some source findings conflict in risk metrics and units. See the case-study READMEs for model-specific cautions.
 - Original charts are now embedded in the case-study READMEs; each chart is labelled by its source and modelling scope.
 
