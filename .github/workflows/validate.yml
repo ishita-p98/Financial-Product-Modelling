@@ -1,0 +1,80 @@
+name: Validate quantitative models
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  source-models:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      MPLBACKEND: Agg
+      OPENBLAS_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install scientific Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install numpy pandas matplotlib seaborn scipy
+      - name: Check Python syntax
+        run: python -m compileall -q 01-fuel-price-risk/src 03-fx-risk-and-hedging/src
+      - name: Execute original fuel risk model with supplied CSVs
+        working-directory: 01-fuel-price-risk
+        run: |
+          cp results/delta_fuel_data.csv delta_fuel_data.csv
+          cp results/jet_fuel_prices.csv jet_fuel_prices.csv
+          python -u src/code_delta_fuel_risk_analysis.py
+      - name: Verify fuel outputs and scenario identities
+        working-directory: 01-fuel-price-risk
+        run: |
+          python - <<'PY'
+          import pandas as pd
+          from pathlib import Path
+          scenario = pd.read_csv("outputs/scenario_results.csv")
+          stats = pd.read_csv("outputs/simulation_statistics.csv")
+          assert len(scenario) == 4
+          assert stats["Value"].notna().all()
+          assert (scenario["Fuel_Cost_M"] > 0).all()
+          assert (scenario["Revenue_M"] - scenario["Fuel_Cost_M"] - scenario["Operating_Income_M"]).std() < 1e-6
+          for name in ("historical_analysis.png", "monte_carlo_simulation.png", "scenario_analysis.png"):
+              assert (Path("outputs") / name).stat().st_size > 1000
+          print("Fuel model and scenario accounting checks passed")
+          PY
+      - name: Execute original FX simulation
+        working-directory: 03-fx-risk-and-hedging
+        run: python -u src/delta_fx_risk.py
+      - name: Verify FX risk outputs
+        working-directory: 03-fx-risk-and-hedging
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import re
+          root = Path("delta_fx_analysis")
+          files = list(root.glob("fx_var_cvar_mc_*.txt"))
+          assert len(files) == 1
+          content = files[0].read_text()
+          v = float(re.search(r"Value-at-Risk \(VaR\): \$([0-9.]+)", content).group(1))
+          e = float(re.search(r"Conditional VaR \(CVaR\): \$([0-9.]+)", content).group(1))
+          assert e >= v >= 0
+          assert list(root.glob("fx_loss_distribution_mc_*.png"))
+          print(f"FX synthetic-model VaR={v}m, CVaR={e}m")
+          PY
+      - name: Upload rerun outputs for inspection
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fuel-fx-model-validation
+          path: |
+            01-fuel-price-risk/outputs/
+            03-fx-risk-and-hedging/delta_fx_analysis/
+          if-no-files-found: warn
+          retention-days: 30
