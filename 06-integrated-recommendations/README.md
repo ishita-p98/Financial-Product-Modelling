@@ -21,6 +21,16 @@ The group compared a 50% fuel collar and a 40% FX forward hedge. These reduce mo
 
 The source reports separate VaR/CVaR estimates from models with different exposures, sample windows and assumptions. **These figures must not be added together to claim a consolidated enterprise VaR.** Similarly, an attractive scenario payoff is not a live tradable quote.
 
+## Visual synthesis
+
+![Fuel collar downside protection](../02-fuel-hedging/figures/hedge_risk_reduction.png)
+
+*Original group model: fuel-collar downside-risk comparison. This figure uses the fuel-hedge scenario assumptions, not an aggregated enterprise VaR.*
+
+![FX forward-hedge analysis](../03-fx-risk-and-hedging/figures/fx_hedge.jpeg)
+
+*Original group visual: currency hedging. FX and fuel risk outputs are not additive without a joint portfolio model.*
+
 ## Research value
 
 The project illustrates a core financial-engineering principle: hedging should be judged by **cash-flow resilience and risk-adjusted economics**, not solely by expected profit or the size of an isolated VaR number.

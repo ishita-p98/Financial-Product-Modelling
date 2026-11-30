@@ -1,6 +1,6 @@
 # Quantitative assets and publication checklist
 
-The initial repository includes the six analytical READMEs. The curated **Financial-Product-Modelling-assets.zip** package contains **35 supporting files** mapped to the matching folders:
+The repository includes six analytical READMEs and **35 curated supporting files**, published in their corresponding case-study folders:
 
 | Folder | Supporting files |
 | --- | ---: |
@@ -17,7 +17,7 @@ The package includes the original group figures, CSV result tables, two selected
 - The included Python scripts were checked for syntax.
 - The underlying full model suite has **not** been rerun and independently reconciled against the presentation.
 - Some source findings conflict in risk metrics and units. See the case-study READMEs for model-specific cautions.
-- Charts should be embedded only after their exact image files exist on the GitHub branch.
+- Original charts are now embedded in the case-study READMEs; each chart is labelled by its source and modelling scope.
 
 ## Folder structure
 

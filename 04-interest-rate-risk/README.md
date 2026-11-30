@@ -16,6 +16,10 @@ Interest-rate risk must be divided between **cash-flow exposure** (floating-rate
 
 The public case study deliberately avoids inventing numerical debt sensitivity estimates where the final calculation has not been independently reconciled against the workbook.
 
+## Model notebook
+
+[Inspect the original interest-rate simulation notebook](notebooks/Interest_Rate_Risk_Simulation.ipynb). The notebook is retained as a group artefact; its numerical outputs have not been independently reconciled against the final presentation.
+
 ## Limitations
 
 Company-specific debt maturities, credit spreads, refinancing assumptions, hedges and hedge accounting can materially change the answer. Interest-rate shocks alone do not measure total funding risk.

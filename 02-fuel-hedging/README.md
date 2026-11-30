@@ -12,6 +12,12 @@ The group examined a **one-year collar on 50% of annual fuel consumption**, equi
 
 The structure caps the hedged component's exposure to prices above the call strike but gives up the benefit of falling prices below the put strike. It is not a guaranteed zero-cost or zero-risk hedge in live markets.
 
+## Payoff and hedge design
+
+![Fuel collar payoff diagram](figures/hedge_payoff_diagram.png)
+
+*Original group chart: protection above the call strike and the sacrificed downside benefit below the sold put strike.*
+
 ## Reported scenario results
 
 | Fuel price | Unhedged operating income | Hedged operating income |
@@ -23,6 +29,11 @@ The structure caps the hedged component's exposure to prices above the call stri
 
 The source reports a **$2.217bn benefit** in the $4.00/gallon crisis scenario and a small cost in the benign scenarios.
 
+
+![Fuel hedge scenario comparison](figures/hedge_scenario_comparison.png)
+
+*Original group chart: compare unhedged and hedged operating income under identical fuel-price scenarios.*
+
 ## Simulated risk metrics
 
 | Operating-income measure | Unhedged | Hedged |
@@ -32,6 +43,13 @@ The source reports a **$2.217bn benefit** in the $4.00/gallon crisis scenario an
 | Mean of worst 5% | −$30.495bn | −$16.511bn |
 
 The group's label “VaR” refers here to a **lower operating-income percentile**, not the standard positive loss-VaR convention. The volatility reduction is approximately **30.9%**.
+
+
+![Fuel hedge risk reduction](figures/hedge_risk_reduction.png)
+
+*Original group chart: modelled downside-risk reduction, conditional on the collar's strikes and premium assumptions.*
+
+[Scenario results](results/hedge_scenario_results.csv) · [Risk metrics](results/hedge_risk_metrics.csv)
 
 ## Limitations and practical considerations
 

@@ -8,6 +8,15 @@ The group's FX work models **$850m** of USD-equivalent net exposure, comprising 
 
 The initial standalone FX findings report **95% VaR of $6.66m** and CVaR **$8.45m**. A separate forward-hedging analysis reports much larger **unhedged VaR of $80.1m**. These cannot be interpreted as the same baseline without reconciling exposure translation, volatility and P&L definitions.
 
+
+![Historical FX movements](figures/fx_trend_analysis_graph_20251124_193114.png)
+
+*Original group analysis: historical movements in currencies relevant to Delta's modelled exposures.*
+
+![Simulated FX loss distribution](figures/fx_loss_distribution_mc_20251124_193114.png)
+
+*Original group Monte Carlo output: currency loss distribution for the standalone FX configuration.*
+
 ## Proposed 40% forward hedge
 
 | Metric | Unhedged | 40% forward hedge |
@@ -18,9 +27,18 @@ The initial standalone FX findings report **95% VaR of $6.66m** and CVaR **$8.45
 
 The source reports a **46.4% VaR reduction** for the forward-hedging configuration.
 
+
+![FX hedging illustration](figures/fx_hedge.jpeg)
+
+*Original group visual: forward-hedging discussion. The separate hedge calibration should not be conflated with the standalone FX VaR model.*
+
 ## Interpretation
 
 Currency forwards reduce sensitivity to exchange-rate movements but introduce forward-rate carry, basis, counterparty and liquidity considerations. “No upfront premium” is not equivalent to “economically costless.” Hedging percentages should reflect actual currency-specific cash flows and natural offsets.
+
+## Implementation and results
+
+[FX modelling code](src/delta_fx_risk.py) · [FX correlation matrix](results/fx_correlation_matrix_20251124_193114.csv) · [Standalone VaR/CVaR output](results/fx_var_cvar_mc_20251124_193114.txt)
 
 ## Evidence
 
